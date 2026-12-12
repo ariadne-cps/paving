@@ -99,6 +99,8 @@ class TestPavingViewCoverage : public Ariadne::Testing::ContextFixture {
         Paving copied(first);
         Paving assigned(new BinaryTreePaving(grid));
         assigned = first;
+        Paving& self_ref = first;
+        first = self_ref;
         ARIADNE_TESTING_PROVE(copied.superset(first.root_cell()));
         ARIADNE_TESTING_PROVE(assigned.superset(first.root_cell()));
 
@@ -111,6 +113,11 @@ class TestPavingViewCoverage : public Ariadne::Testing::ContextFixture {
             copy_assigned = view;
             SubPaving move_assigned = iface.branch(true);
             move_assigned = std::move(copy_assigned);
+            SubPaving& view_ref = view;
+            view = view_ref;
+            auto it = view.begin();
+            auto& it_ref = it;
+            it = it_ref;
             ARIADNE_TESTING_PROVE(move_assigned.root_cell().dimension() == 1u);
             ARIADNE_TESTING_PROVE(view.root_cell().dimension() == 1u);
         }
