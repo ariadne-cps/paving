@@ -73,13 +73,23 @@ class TestPavingViewCoverage : public Ariadne::Testing::ContextFixture {
         ARIADNE_TESTING_PROVE(bounds.dimension() == 1u);
 
         // Geometric queries against exact boxes.
-        const ExactBoxType whole({{0, 1}});
-        const ExactBoxType outside({{2, 3}});
+        const ExactBoxType whole({
+            {0, 1}
+        });
+        const ExactBoxType outside({
+            {2, 3}
+        });
         (void)view.inside(root.split(true).box());
         (void)view.inside(outside);
         ARIADNE_TESTING_PROVE(definitely(view.separated(outside)));
         ARIADNE_TESTING_PROVE(definitely(view.overlaps(whole)));
         (void)view.overlaps(outside);
+
+        // View preconditions: wrong grid and root outside the paving root.
+        Grid foreign(3u);
+        ARIADNE_TESTING_EXPECT_EXCEPTION((void)PavingCellView(paving, GridCell(foreign, 0u, BinaryWord{})));
+        // superset with a cell from a different grid throws.
+        ARIADNE_TESTING_EXPECT_EXCEPTION((void)view.superset(GridCell(foreign, 0u, BinaryWord{})));
     }
 
     Void test_handle_copy_and_assignment() {
